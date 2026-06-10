@@ -1,0 +1,141 @@
+
+PLAY [Deploy SEA redundant Keycloak and OpenLDAP lab setup with VIP, SSO and MFA] ***
+
+TASK [Gathering Facts] *********************************************************
+ok: [server2]
+ok: [server1]
+
+TASK [docker : Install required packages on Debian/Ubuntu] *********************
+ok: [server2]
+ok: [server1]
+
+TASK [docker : Enable and start Docker] ****************************************
+ok: [server2]
+ok: [server1]
+
+TASK [docker : Add SSH user to docker group] ***********************************
+ok: [server2]
+ok: [server1]
+
+TASK [identity : Create project directories] ***********************************
+ok: [server2] => (item=/opt/school-identity)
+ok: [server1] => (item=/opt/school-identity)
+ok: [server2] => (item=/opt/school-identity/ldap)
+ok: [server1] => (item=/opt/school-identity/ldap)
+ok: [server1] => (item=/opt/school-identity/ldap/bootstrap)
+ok: [server2] => (item=/opt/school-identity/ldap/bootstrap)
+
+TASK [identity : Place docker compose file] ************************************
+ok: [server2]
+ok: [server1]
+
+TASK [identity : Place OpenLDAP bootstrap users] *******************************
+ok: [server2]
+ok: [server1]
+
+TASK [identity : Start containers] *********************************************
+changed: [server2]
+changed: [server1]
+
+TASK [identity : Wait until Keycloak container accepts CLI login] **************
+ok: [server2]
+ok: [server1]
+
+TASK [identity : Check if Keycloak realm exists] *******************************
+ok: [server2]
+ok: [server1]
+
+TASK [identity : Create Keycloak realm] ****************************************
+skipping: [server1]
+skipping: [server2]
+
+TASK [identity : Configure realm SSO token settings] ***************************
+changed: [server2]
+changed: [server1]
+
+TASK [identity : Configure realm OTP policy] ***********************************
+changed: [server2]
+changed: [server1]
+
+TASK [identity : Enable Configure OTP required action] *************************
+changed: [server2]
+changed: [server1]
+
+TASK [identity : Check if LDAP provider exists in Keycloak realm] **************
+ok: [server2]
+ok: [server1]
+
+TASK [identity : Add OpenLDAP provider to Keycloak realm] **********************
+skipping: [server1]
+skipping: [server2]
+
+TASK [identity : Check if Grafana SSO client exists] ***************************
+ok: [server2]
+ok: [server1]
+
+TASK [identity : Create Grafana SSO OIDC client] *******************************
+skipping: [server1]
+skipping: [server2]
+
+TASK [identity : Show deployed URLs and SSO details] ***************************
+ok: [server1] => {
+    "msg": [
+        "Node Keycloak: http://172.16.1.132:8080",
+        "Virtual IP Keycloak: http://172.16.1.134:8080",
+        "Hostname Keycloak: http://auth.school.local:8080",
+        "Realm: school",
+        "Issuer URL for SSO: http://auth.school.local:8080/realms/school",
+        "Grafana client_id: grafana",
+        "MFA enabled: True; users must configure OTP on first login: True",
+        "Test LDAP users: testuser / Password123! and student / Student123!"
+    ]
+}
+ok: [server2] => {
+    "msg": [
+        "Node Keycloak: http://172.16.1.133:8080",
+        "Virtual IP Keycloak: http://172.16.1.134:8080",
+        "Hostname Keycloak: http://auth.school.local:8080",
+        "Realm: school",
+        "Issuer URL for SSO: http://auth.school.local:8080/realms/school",
+        "Grafana client_id: grafana",
+        "MFA enabled: True; users must configure OTP on first login: True",
+        "Test LDAP users: testuser / Password123! and student / Student123!"
+    ]
+}
+
+TASK [keepalived : Install keepalived and curl] ********************************
+ok: [server2]
+ok: [server1]
+
+TASK [keepalived : Create Keycloak healthcheck script for keepalived] **********
+ok: [server2]
+ok: [server1]
+
+TASK [keepalived : Deploy keepalived config] ***********************************
+ok: [server1]
+ok: [server2]
+
+TASK [keepalived : Enable and start keepalived] ********************************
+ok: [server2]
+ok: [server1]
+
+TASK [keepalived : Show virtual IP information] ********************************
+ok: [server1] => {
+    "msg": [
+        "Virtual IP: 172.16.1.134",
+        "Hostname to use from Grafana/applications: auth.school.local",
+        "Add this on clients if you do not have DNS: 172.16.1.134 auth.school.local"
+    ]
+}
+ok: [server2] => {
+    "msg": [
+        "Virtual IP: 172.16.1.134",
+        "Hostname to use from Grafana/applications: auth.school.local",
+        "Add this on clients if you do not have DNS: 172.16.1.134 auth.school.local"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+server1                    : ok=21   changed=4    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+server2                    : ok=21   changed=4    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+

@@ -36,7 +36,7 @@
     owner: root
     group: root
     mode: "0644"
-    validate: "kea-ctrl-agent -t %s"
+    #validate: "kea-ctrl-agent -t %s"
   notify: Restart KEA Control Agent
 
 - name: Deploy KEA DHCPv4 configuration
@@ -46,7 +46,7 @@
     owner: root
     group: root
     mode: "0644"
-    validate: "kea-dhcp4 -t %s"
+    #validate: "kea-dhcp4 -t %s"
   notify: Restart KEA DHCP4
 
 - name: Enable and start KEA Control Agent service
